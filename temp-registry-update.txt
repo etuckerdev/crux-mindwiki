@@ -1,0 +1,24 @@
+// Update the loadLocalRegistry function to fetch from public/mind-registry.json
+
+const loadLocalRegistry = async () => {
+  try {
+    // First try localStorage
+    const saved = localStorage.getItem('mindRegistry');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setMinds(parsed);
+      return;
+    }
+    
+    // If not in localStorage, fetch from public file
+    const response = await fetch('/mind-registry.json');
+    if (response.ok) {
+      const registryData = await response.json();
+      setMinds(registryData);
+      // Save to localStorage for future use
+      localStorage.setItem('mindRegistry', JSON.stringify(registryData));
+    }
+  } catch (error) {
+    console.error('Failed to load registry:', error);
+  }
+};

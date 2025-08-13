@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "crux-mindwiki": {
+      "command": "node",
+      "args": ["/media/tucker/data1/frontier/ai-research-crux/crux-mindwiki/mcp-server/server.js"],
+      "env": {}
+    }
+  }
+}
